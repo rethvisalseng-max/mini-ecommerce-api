@@ -1,0 +1,278 @@
+{
+ "info": {
+  "name": "Mini E-Commerce API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:3000"
+  }
+ ],
+ "item": [
+  {
+   "name": "Users",
+   "item": [
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/api/users",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Kim\",\n  \"email\": \"kim@example.com\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Get all",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/users"
+     }
+    },
+    {
+     "name": "Get by ID",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/users/1"
+     }
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/api/users/1",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Kim\",\n  \"email\": \"kim@example.com\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete (change ID)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/api/users/3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Categories",
+   "item": [
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/api/categories",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Accessories\",\n  \"description\": \"Small items\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Get all",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/categories"
+     }
+    },
+    {
+     "name": "Get by ID",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/categories/1"
+     }
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/api/categories/1",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Accessories\",\n  \"description\": \"Small items\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete (change ID)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/api/categories/3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Products",
+   "item": [
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/api/products",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Mouse\",\n  \"price\": 12.5,\n  \"stock\": 50,\n  \"category_id\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "Get all",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/products"
+     }
+    },
+    {
+     "name": "Get by ID",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/products/1"
+     }
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/api/products/1",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Mouse\",\n  \"price\": 12.5,\n  \"stock\": 50,\n  \"category_id\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete (change ID)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/api/products/3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Search, filter, errors",
+   "item": [
+    {
+     "name": "Search",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/products?search=laptop"
+     }
+    },
+    {
+     "name": "Filter",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/products?category_id=1"
+     }
+    },
+    {
+     "name": "400 missing fields",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/api/users",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     }
+    },
+    {
+     "name": "400 bad price",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/api/products",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"X\",\n  \"price\": -1,\n  \"stock\": 1,\n  \"category_id\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "409 duplicate email",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/api/users",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"A\",\n  \"email\": \"lina@example.com\"\n}"
+      }
+     }
+    },
+    {
+     "name": "404 unknown ID",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/api/products/9999"
+     }
+    },
+    {
+     "name": "409 category in use",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/api/categories/1"
+     }
+    }
+   ]
+  }
+ ]
+}
